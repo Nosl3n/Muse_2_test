@@ -1,0 +1,13 @@
+# Entorno de Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Grabaciones generadas por el monitor (datos personales de EEG)
+grabaciones/
+
+# Sistema / editores
+.DS_Store
+.vscode/
+.idea/

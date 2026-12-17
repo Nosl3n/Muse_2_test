@@ -1,0 +1,6 @@
+# Instalar con:  pip install -r requirements.txt
+brainflow>=5.24      # lectura de la Muse 2 por Bluetooth LE (BLE nativo incluido)
+numpy>=1.26
+scipy>=1.11          # filtros, espectro (Welch) y detección de picos
+PySide6>=6.6         # interfaz gráfica (Qt)
+pyqtgraph>=0.13      # gráficas en tiempo real
