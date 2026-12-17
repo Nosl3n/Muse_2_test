@@ -1,4 +1,4 @@
-"""MONITOR MUSE 2 — panel visual en tiempo real de todas las señales de la diadema (BrainFlow + Qt).
+"""MONITOR EEG (compatible con Muse 2) — panel visual en tiempo real de todas las señales de la diadema (BrainFlow + Qt).
 
 Muestra los tres grupos de datos que manda la Muse 2 y lo que se calcula a partir de ellos:
   DEFAULT   (256 Hz)  EEG: TP9, AF7, AF8, TP10 + canal auxiliar
@@ -14,6 +14,9 @@ Uso:
     python monitor.py --nombre Muse-1A2B --timeout 30
 
 Teclas: M marcador · R grabar · C calibrar cabeza · Espacio pausa · G guía
+
+Proyecto independiente, no afiliado ni respaldado por InteraXon Inc. Uso experimental, de entretenimiento y
+biofeedback: no es un dispositivo médico ni sirve para diagnosticar o tratar nada.
 """
 import argparse
 import collections
@@ -735,7 +738,7 @@ class Monitor(QtWidgets.QMainWindow):
         self.tasas = {pr: collections.deque() for pr in self.f.presets}
         self.t_inicio = time.time()
         self.ctl = juegos.Controles()
-        self.setWindowTitle("Monitor Muse 2")
+        self.setWindowTitle("Monitor EEG · compatible con Muse 2")
         self.resize(1800, 1000)
         self.construir()
         self.t_rapido = QtCore.QTimer(self, interval=40, timeout=self.ciclo_rapido)
@@ -782,7 +785,8 @@ class Monitor(QtWidgets.QMainWindow):
     def cabecera(self):
         lay = QtWidgets.QHBoxLayout()
         logo = QtWidgets.QLabel(f"<span style='color:{C['eeg']}'>◉</span> MONITOR <span style='color:{C['eeg']}'>"
-                                "MUSE 2</span>")
+                                f"EEG</span> <span style='color:{C['suave']}; font-size:9pt; font-weight:400'>"
+                                "compatible con Muse 2</span>")
         logo.setFont(fuente(FUENTE_TIT, 16, True))
         lay.addWidget(logo)
         lay.addSpacing(16)
@@ -1427,6 +1431,12 @@ el disparo va al punto donde estaba el puntero en el momento del parpadeo.</li><
 grabando; en Juegos: turbo o disparo) · <b>G</b> cambiar entre monitor y guía · <b>Enter</b> reiniciar partida.</p>
 <p><b>No disponible con BrainFlow:</b> el nivel de batería y las puntuaciones propias de la app Muse («calma»,
 «activo») o de Mind Monitor. Lo equivalente lo calcula este programa a partir de las señales.</p>
+<h2 style='color:{C['texto']}; font-family:{FUENTE_TIT}; margin-top:22px;'>Aviso</h2>
+<p>Proyecto <b>independiente</b>, no afiliado ni respaldado por InteraXon Inc. Muse y Muse 2 son marcas de
+InteraXon Inc.; aquí solo se indica que el programa es compatible con esa diadema.</p>
+<p>Es un proyecto <b>experimental, de entretenimiento y de biofeedback</b>. La Muse 2 es un dispositivo de consumo,
+no médico, y este programa tampoco lo es: <b>no sirve para diagnosticar, tratar ni prevenir</b> ninguna enfermedad
+ni trastorno (TDAH, ansiedad, etc.). Los índices que muestra son orientativos.</p>
 </div>
 """
 

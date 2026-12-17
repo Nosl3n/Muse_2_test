@@ -1,15 +1,15 @@
 # Muse_2_test
 
-Monitor visual en tiempo real y minijuegos para la diadema EEG **Muse 2** (InteraXon), escritos en Python con
-[BrainFlow](https://brainflow.org/), Qt (PySide6) y pyqtgraph.
+Monitor EEG en tiempo real y minijuegos de biofeedback, **compatibles con la diadema Muse 2**, escritos en Python
+con [BrainFlow](https://brainflow.org/), Qt (PySide6) y pyqtgraph. Es un proyecto experimental y de entretenimiento.
 
 Muestra **todas** las señales que manda la diadema (EEG, movimiento y pulso), explica qué es cada una y permite
 grabarlas. Incluye dos juegos que se controlan con la cabeza, la atención y los parpadeos.
 
 ![Monitor](docs/img/monitor.png)
 
-> Proyecto de pruebas, no oficial ni relacionado con InteraXon. No es un dispositivo médico: los índices que calcula
-> (relajación, atención…) son orientativos.
+> **Proyecto independiente, no afiliado ni respaldado por InteraXon Inc.** No es un dispositivo médico ni sirve para
+> diagnosticar o tratar nada (ver [Aviso](#aviso)).
 
 ---
 
@@ -236,6 +236,17 @@ puntuaciones de la app oficial («calma», etc.) **no** están disponibles por B
   Frontal Alpha Asymmetry*. IEEE BIBM 2021, 3603–3610.
 - BrainFlow: documentación de placas soportadas, <https://brainflow.readthedocs.io/en/stable/SupportedBoards.html>.
 - InteraXon: especificaciones de Muse 2, <https://choosemuse.com/muse-2/>.
+
+## Aviso
+
+- **Marcas:** Muse y Muse 2 son marcas de InteraXon Inc. Este es un proyecto independiente, no afiliado ni
+  respaldado por InteraXon. Solo se indica que funciona con la diadema Muse 2; no usa sus logotipos ni su software.
+- **Uso previsto:** experimental, de entretenimiento y de biofeedback. La Muse 2 es un dispositivo de bienestar y
+  consumo, no médico, y este programa tampoco lo es. **No sirve para diagnosticar, tratar ni prevenir** ninguna
+  enfermedad ni trastorno (por ejemplo TDAH o ansiedad). Los índices de «relajación», «atención», pulso o HRV son
+  orientativos y no deben usarse para tomar decisiones de salud.
+- **Datos:** las grabaciones son datos fisiológicos personales. Se guardan solo en tu ordenador (`grabaciones/`, que
+  está en `.gitignore`); no las subas a ningún sitio sin el consentimiento de la persona registrada.
 
 ## Licencia
 
